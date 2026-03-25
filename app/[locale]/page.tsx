@@ -1,10 +1,8 @@
 'use client'
 
 import { useState, useLayoutEffect } from 'react'
-import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
-
-const IntroScreen = dynamic(() => import('@/components/IntroScreen/IntroScreen'), { ssr: false })
+import IntroScreen from '@/components/IntroScreen/IntroScreen'
 
 const SESSION_KEY = 'hasSeenIntro'
 
@@ -26,7 +24,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Preload các ảnh CDN quan trọng nhất */}
       <link rel="preload" as="image" href="https://cdn.jogumancdn.com/images/common/footer_logo.png" />
 
       {!introDone && <IntroScreen onEnterComplete={handleIntroDone} />}
