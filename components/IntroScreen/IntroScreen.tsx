@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useIntroAnimation } from '@/hooks/useIntroAnimation'
+import { useTranslations } from 'next-intl'
 
 // Dynamically import Lottie to avoid SSR issues
 const Lottie = dynamic(() => import('lottie-react'), { ssr: false })
@@ -41,6 +42,7 @@ export default function IntroScreen({ onEnterComplete }: IntroScreenProps) {
   })
 
   const { introRef, handleExit } = useIntroAnimation({ onEnterComplete })
+  const t = useTranslations('IntroScreen')
 
   // Preload all animation JSONs via Next.js proxy to bypass CORS
   useEffect(() => {
@@ -174,7 +176,7 @@ export default function IntroScreen({ onEnterComplete }: IntroScreenProps) {
             style={{ backgroundImage: `url(${CDN}/images/common/intro_doorbell.png)` }}
             onClick={handleClickDoorbell}
             role="button"
-            aria-label="Ring Doorbell"
+            aria-label={t('doorbellLabel')}
           />
         )}
 

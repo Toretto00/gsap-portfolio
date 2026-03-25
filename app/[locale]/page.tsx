@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
+import { useTranslations } from 'next-intl'
 
 const IntroScreen = dynamic(() => import('@/components/IntroScreen/IntroScreen'), { ssr: false })
 
 export default function HomePage() {
   const [introDone, setIntroDone] = useState(false)
+  const t = useTranslations('HomePage')
 
   return (
     <>
@@ -16,7 +18,7 @@ export default function HomePage() {
       {!introDone && <IntroScreen onEnterComplete={() => setIntroDone(true)} />}
 
       <main className={`transition-opacity duration-700 ${introDone ? 'opacity-100' : 'opacity-0'}`}>
-        <h1 className="font-display text-4xl text-text-dark p-8">Welcome to Joguman</h1>
+        <h1 className="font-display text-4xl text-text-dark p-8">{t('welcome')}</h1>
       </main>
     </>
   )
