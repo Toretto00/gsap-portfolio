@@ -5,6 +5,7 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
+import Header from '@/components/Header/Header'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -36,13 +37,11 @@ export default async function RootLayout({ children, params }: Props) {
   const messages = await getMessages()
 
   return (
-    <html
-      lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <Header />
+          <div className="flex-1 pt-15">{children}</div>
         </NextIntlClientProvider>
       </body>
     </html>
