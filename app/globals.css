@@ -1,4 +1,32 @@
-@import "tailwindcss";
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utility cho star shape và perspective
+   (Tailwind không có sẵn clip-path và perspective) */
+@layer utilities {
+  .clip-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .perspective-logo {
+    perspective: 400px;
+  }
+
+  /* Delay utilities cho stagger thủ công nếu cần */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
